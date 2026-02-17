@@ -1,0 +1,194 @@
+<!DOCTYPE htm>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSPodcast | The Social Shift</title>
+<style>
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #111;
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(17,17,17,0.95);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  z-index: 1000;
+}
+nav a { color: #ccc; text-decoration: none; transition: 0.3s; }
+nav a:hover { color: #fff; }
+
+/* Hero Section */
+.hero {
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(to bottom right, #ff6a00, #ee0979);
+}
+.logo-container { position: relative; display:flex; flex-direction:column; align-items:center; margin-bottom:20px; }
+.logo { font-family:'Georgia', serif; font-size:3rem; color:#fff; letter-spacing:2px; text-shadow: 0 0 15px #fff; }
+.waveform { display:flex; justify-content:space-between; width:180px; margin-top:10px; }
+.waveform div { width:4px; height:15px; border-radius:2px; transition:height 0.1s ease; }
+
+/* Hero Text */
+.hero p { font-size:1.2rem; max-width:700px; margin:20px auto 0; }
+
+/* Sections */
+.section {
+  padding:60px 20px;
+  max-width:900px;
+  margin:auto;
+  opacity:0;
+  transform:translateY(30px);
+  transition: all 0.8s ease;
+  border-radius:12px;
+  margin-bottom:50px;
+}
+.section.show { opacity:1; transform:translateY(0); }
+
+/* Colorful Section Backgrounds */
+#about { background: linear-gradient(to right, #ffecd2, #fcb69f); color:#111; }
+#impact { background: linear-gradient(to right, #c1f0f6, #83c5f7); color:#111; }
+#media { background: linear-gradient(to right, #fdd6ff, #f5a9f2); color:#111; }
+#solutions { background: linear-gradient(to right, #d2ffea, #a1ffc9); color:#111; }
+
+/* Section Headings */
+.section h2 { font-family:'Georgia', serif; margin-bottom:20px; border-bottom:2px solid rgba(0,0,0,0.2); padding-bottom:8px; }
+
+/* Cards */
+.card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding:25px;
+  margin-bottom:25px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+.card:hover { transform: translateY(-5px) scale(1.02); box-shadow:0 6px 20px rgba(0,0,0,0.5); }
+
+/* Animated highlight on hover */
+.card::before {
+  content:"";
+  position:absolute;
+  top:0; left:0; width:0%; height:2px; background:linear-gradient(to right, #ff6a00, #ee0979, #fdd6ff, #a1ffc9);
+  transition: width 0.5s ease;
+}
+.card:hover::before { width:100%; }
+
+/* Subscribe Form */
+form input[type="email"] { padding:12px; width:60%; max-width:300px; border:none; border-radius:5px; margin-top:10px; }
+form input[type="submit"] { padding:12px 25px; border-radius:5px; border:none; background:#555; color:white; margin-left:10px; cursor:pointer; font-weight:bold; }
+form input[type="submit"]:hover { background:#333; }
+
+/* Footer */
+.footer { padding:30px 20px; text-align:center; font-size:0.9rem; border-top:1px solid #333; background:#111; }
+
+@media(max-width:768px){ .logo { font-size:2.2rem; } .waveform { width:140px; } .waveform div { width:3px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#about">About</a>
+  <a href="#impact">Impact</a>
+  <a href="#media">Media Influence</a>
+  <a href="#solutions">Reconnect</a>
+  <a href="#subscribe">Subscribe</a>
+</nav>
+
+<div class="hero">
+  <div class="logo-container">
+    <div class="logo">SSPodcast</div>
+    <div class="waveform" id="waveform">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <p>Society is losing the ability to interact face-to-face. SSPodcast explores the social shift, media influence, and challenges of modern technology on human connection.</p>
+</div>
+
+<div class="section" id="about">
+  <h2>About SSPodcast</h2>
+  <div class="card">
+    <p>SSPodcast explores how society shifted from personal interaction to digital reliance, analyzing cultural, psychological, and technological influences.</p>
+  </div>
+</div>
+
+<div class="section" id="impact">
+  <h2>The Social Impact</h2>
+  <div class="card">
+    <p>Over-reliance on digital communication has reduced empathy, emotional intelligence, and real-world conversational skills.</p>
+  </div>
+  <div class="card">
+    <p>Communities are fragmenting, and social isolation is rising. SSPodcast highlights these trends and explores solutions to reconnect society.</p>
+  </div>
+</div>
+
+<div class="section" id="media">
+  <h2>The Role of Media & Technology</h2>
+  <div class="card">
+    <p>Media and technology shape perceptions, opinions, and attention spans. SSPodcast examines how digital influence impacts thinking and communication.</p>
+  </div>
+  <div class="card">
+    <p>We provide insights on mindful media use and fostering critical thinking in a connected world.</p>
+  </div>
+</div>
+
+<div class="section" id="solutions">
+  <h2>Reconnecting with Reality</h2>
+  <div class="card">
+    <p>Intentional meetups, mindful technology use, and active listening help rebuild face-to-face skills.</p>
+  </div>
+  <div class="card">
+    <p>Listeners are encouraged to cultivate empathy, presence, and meaningful conversations to strengthen personal and community bonds.</p>
+  </div>
+</div>
+
+<div class="section" id="subscribe">
+  <h2>Subscribe</h2>
+  <p>Join our mailing list for insights, updates, and thought-provoking content.</p>
+  <form action="https://formspree.io/f/YOUR_ID" method="POST">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <input type="submit" value="Subscribe">
+  </form>
+</div>
+
+<div class="footer">© 2026 SSPodcast | A Social Shift</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add("show"); });
+});
+document.querySelectorAll(".section").forEach(el => observer.observe(el));
+
+// Colourful waveform animation
+const waveformBars = document.querySelectorAll("#waveform div");
+const colors = ["#ff6a00","#ee0979","#fdd6ff","#a1ffc9","#83c5f7","#ffeb3b"];
+function animateWaveform(){
+  waveformBars.forEach((bar,i) => {
+    bar.style.height = 10 + Math.random()*20 + "px";
+    bar.style.background = colors[i % colors.length];
+  });
+  requestAnimationFrame(animateWaveform);
+}
+animateWaveform();
+</script>
+
+</body>
+</html>
